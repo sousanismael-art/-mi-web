@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La meva pàgina</title>
+<style>
+  :root {
+    --fons: #eef5ec;
+    --text: #1e2b1f;
+    --suau: #56705a;
+    --accent: #2e7d32;
+    --accent-fosc: #1b5e20;
+    --vora: #c8dac6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--fons);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.7;
+  }
+  header {
+    padding: 4rem 1.5rem 2rem;
+    max-width: 44rem;
+    margin: 0 auto;
+    width: 100%;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  header p {
+    color: var(--suau);
+    font-size: 1.15rem;
+    margin: 1rem 0 0;
+  }
+  main {
+    flex: 1;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 3rem;
+    width: 100%;
+  }
+  section {
+    border-top: 1px solid var(--vora);
+    padding-top: 1.5rem;
+  }
+  h2 { font-size: 1.6rem; margin: 0 0 .5rem; }
+  section p { margin: 0 0 1.5rem; max-width: 38rem; }
+  button {
+    font: inherit;
+    font-family: system-ui, sans-serif;
+    font-weight: 600;
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: .75rem 1.5rem;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  button:hover { background: var(--accent-fosc); }
+  button:focus-visible { outline: 3px solid var(--accent-fosc); outline-offset: 3px; }
+  #missatge {
+    margin-top: 1rem;
+    min-height: 1.7rem;
+    color: var(--accent-fosc);
+    font-family: system-ui, sans-serif;
+  }
+  footer {
+    border-top: 1px solid var(--vora);
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--suau);
+    font-size: .95rem;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Benvinguts a la meva pàgina</h1>
+    <p>Un petit racó a internet, fet amb un sol arxiu.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Sobre mi</h2>
+      <p>Hola! Sóc una persona a qui li agrada aprendre coses noves i compartir-les. Aquesta pàgina és el meu punt de partida: aquí puc escriure qui sóc, què faig i què m'interessa. Substitueix aquest text pel teu.</p>
+      <button type="button" id="boto">Prova'm</button>
+      <div id="missatge" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 La meva pàgina. Tots els drets reservats.</p>
+  </footer>
+
+  <script>
+    document.getElementById('boto').addEventListener('click', function () {
+      document.getElementById('missatge').textContent = 'El botó funciona correctament!';
+    });
+  </script>
+</body>
+</html>
